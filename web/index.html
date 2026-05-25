@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AeroPerks AI — Smart Airport Travel Companion</title>
+  <meta name="description" content="AI-powered airport travel benefits and credit card assistant. Discover lounges, compare cards, navigate airports, and get personalized travel recommendations." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <span class="nav-logo-icon">✈</span>
+      <span class="nav-logo-text">AeroPerks <span class="accent">AI</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#modules">Modules</a></li>
+      <li><a href="#cards">Cards</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="auth.html" class="btn-ghost">Sign In</a>
+      <a href="#download" class="btn-primary">Get the App</a>
+    </div>
+    <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#features">Features</a>
+  <a href="#modules">Modules</a>
+  <a href="#cards">Cards</a>
+  <a href="#pricing">Pricing</a>
+  <a href="#" class="btn-primary" style="text-align:center;margin-top:8px;">Get the App</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="hero-grid"></div>
+  </div>
+  <div class="container">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      AI-Powered Airport Intelligence
+    </div>
+    <h1 class="hero-title">
+      Your Smart<br />
+      <span class="gradient-text">Airport Companion</span>
+    </h1>
+    <p class="hero-subtitle">
+      Discover lounges, compare travel cards, navigate airports, track flights,
+      and unlock exclusive benefits — all powered by AI.
+    </p>
+    <div class="hero-actions">
+      <a href="auth.html" class="btn-primary btn-lg">
+        <span>Download Free</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#features" class="btn-outline btn-lg">See How It Works</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="stat-num">50K+</span><span class="stat-label">Active Travelers</span></div>
+      <div class="hero-stat-divider"></div>
+      <div class="hero-stat"><span class="stat-num">200+</span><span class="stat-label">Airport Lounges</span></div>
+      <div class="hero-stat-divider"></div>
+      <div class="hero-stat"><span class="stat-num">30+</span><span class="stat-label">Travel Cards</span></div>
+      <div class="hero-stat-divider"></div>
+      <div class="hero-stat"><span class="stat-num">4.9★</span><span class="stat-label">App Rating</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUSTED BY -->
+<section class="trusted">
+  <div class="container">
+    <p class="trusted-label">Trusted by cardholders from</p>
+    <div class="trusted-logos">
+      <span class="trusted-logo">HDFC Bank</span>
+      <span class="trusted-logo">Amex</span>
+      <span class="trusted-logo">Axis Bank</span>
+      <span class="trusted-logo">ICICI Bank</span>
+      <span class="trusted-logo">SBI Card</span>
+      <span class="trusted-logo">Citi Bank</span>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Why AeroPerks AI</span>
+      <h2 class="section-title">Everything you need<br />at the airport</h2>
+      <p class="section-sub">One intelligent app that replaces five different tools for the modern frequent flyer.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card feature-card-large">
+        <div class="feature-icon-box" style="background:rgba(34,211,238,0.1)">
+          <span class="feature-icon">🛋️</span>
+        </div>
+        <h3>Smart Lounge Access</h3>
+        <p>Instantly check which lounges you can access with your credit cards. Real-time availability, amenities, crowd levels, and walking directions from your gate.</p>
+        <div class="feature-tags">
+          <span class="tag">Priority Pass</span>
+          <span class="tag">Dreamfolks</span>
+          <span class="tag">200+ Lounges</span>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-box" style="background:rgba(59,130,246,0.1)">
+          <span class="feature-icon">✈️</span>
+        </div>
+        <h3>Live Flight Dashboard</h3>
+        <p>Real-time boarding alerts, gate changes, baggage tracking, and departure countdowns — all in one place.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-box" style="background:rgba(168,85,247,0.1)">
+          <span class="feature-icon">🤖</span>
+        </div>
+        <h3>AI Travel Assistant</h3>
+        <p>Ask anything. Get instant answers about your card benefits, lounge access, airport navigation, and personalized recommendations.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-box" style="background:rgba(245,158,11,0.1)">
+          <span class="feature-icon">💳</span>
+        </div>
+        <h3>Card Comparison Engine</h3>
+        <p>Compare 30+ premium travel cards side by side. Annual fees, lounge visits, reward rates, and airport privileges — all in one view.</p>
+      </div>
+      <div class="feature-card feature-card-large">
+        <div class="feature-icon-box" style="background:rgba(16,185,129,0.1)">
+          <span class="feature-icon">🗺️</span>
+        </div>
+        <h3>Indoor Airport Navigation</h3>
+        <p>Never get lost again. Find gates, lounges, restaurants, ATMs, forex counters, and boarding areas with turn-by-turn indoor directions. Live crowd levels and shortest queue routes.</p>
+        <div class="feature-tags">
+          <span class="tag">BLR</span>
+          <span class="tag">DEL</span>
+          <span class="tag">BOM</span>
+          <span class="tag">MAA</span>
+          <span class="tag">+20 Airports</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULES -->
+<section class="modules" id="modules">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Platform Modules</span>
+      <h2 class="section-title">A complete airport<br />intelligence platform</h2>
+    </div>
+    <div class="modules-grid">
+      <div class="module-item">
+        <div class="module-num">01</div>
+        <div class="module-icon">🛋️</div>
+        <h4>Lounge & Card Benefits Engine</h4>
+        <p>Match your cards to lounges automatically. Check access eligibility in real time.</p>
+      </div>
+      <div class="module-item">
+        <div class="module-num">02</div>
+        <div class="module-icon">🤖</div>
+        <h4>AI Recommendation System</h4>
+        <p>Personalized card recommendations based on your travel habits and spending patterns.</p>
+      </div>
+      <div class="module-item">
+        <div class="module-num">03</div>
+        <div class="module-icon">✈️</div>
+        <h4>Flight & Boarding Dashboard</h4>
+        <p>Live flight status, boarding alerts, gate changes, and baggage tracking.</p>
+      </div>
+      <div class="module-item">
+        <div class="module-num">04</div>
+        <div class="module-icon">🗺️</div>
+        <h4>Indoor Airport Maps</h4>
+        <p>Navigate terminals with live crowd data, shortest queue routes, and POI search.</p>
+      </div>
+      <div class="module-item">
+        <div class="module-num">05</div>
+        <div class="module-icon">🎁</div>
+        <h4>Airport Offer Discovery</h4>
+        <p>Exclusive dining, shopping, spa, and travel offers curated for your cards.</p>
+      </div>
+      <div class="module-item">
+        <div class="module-num">06</div>
+        <div class="module-icon">⭐</div>
+        <h4>Reward & Benefit Tracker</h4>
+        <p>Track points, lounge visits, milestone rewards, and benefit utilization across all cards.</p>
+      </div>
+      <div class="module-item">
+        <div class="module-num">07</div>
+        <div class="module-icon">🔔</div>
+        <h4>Real-Time Alerts</h4>
+        <p>Boarding calls, gate changes, delay notifications, and emergency airport alerts.</p>
+      </div>
+      <div class="module-item">
+        <div class="module-num">08</div>
+        <div class="module-icon">💎</div>
+        <h4>Premium Traveler Dashboard</h4>
+        <p>VIP airport benefits, concierge access, fast-track security, and priority services.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CARDS SECTION -->
+<section class="cards-section" id="cards">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Travel Cards</span>
+      <h2 class="section-title">Compare the best<br />airport travel cards</h2>
+      <p class="section-sub">We analyze 30+ premium cards so you don't have to.</p>
+    </div>
+    <div class="cards-table-wrap">
+      <table class="cards-table">
+        <thead>
+          <tr>
+            <th>Card</th>
+            <th>Annual Fee</th>
+            <th>Lounge Access</th>
+            <th>Reward Rate</th>
+            <th>AI Score</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="card-row card-row-featured">
+            <td>
+              <div class="card-name-cell">
+                <span class="card-emoji">💎</span>
+                <div>
+                  <div class="card-name">HDFC Infinia Metal</div>
+                  <div class="card-bank">HDFC Bank</div>
+                </div>
+                <span class="best-badge">Best Pick</span>
+              </div>
+            </td>
+            <td><span class="card-fee">₹12,500</span></td>
+            <td><span class="pill pill-cyan">Unlimited</span></td>
+            <td>5X on Travel</td>
+            <td><span class="score score-high">9.4</span></td>
+            <td><a href="#" class="btn-sm">View</a></td>
+          </tr>
+          <tr class="card-row">
+            <td>
+              <div class="card-name-cell">
+                <span class="card-emoji">🏆</span>
+                <div>
+                  <div class="card-name">Amex Platinum</div>
+                  <div class="card-bank">American Express</div>
+                </div>
+              </div>
+            </td>
+            <td><span class="card-fee">₹60,000</span></td>
+            <td><span class="pill pill-cyan">Unlimited</span></td>
+            <td>5X on Flights</td>
+            <td><span class="score score-high">9.7</span></td>
+            <td><a href="#" class="btn-sm">View</a></td>
+          </tr>
+          <tr class="card-row">
+            <td>
+              <div class="card-name-cell">
+                <span class="card-emoji">✨</span>
+                <div>
+                  <div class="card-name">Axis Magnus</div>
+                  <div class="card-bank">Axis Bank</div>
+                </div>
+              </div>
+            </td>
+            <td><span class="card-fee">₹10,000</span></td>
+            <td><span class="pill pill-blue">8 / Year</span></td>
+            <td>12X on Travel</td>
+            <td><span class="score score-high">9.1</span></td>
+            <td><a href="#" class="btn-sm">View</a></td>
+          </tr>
+          <tr class="card-row">
+            <td>
+              <div class="card-name-cell">
+                <span class="card-emoji">💚</span>
+                <div>
+                  <div class="card-name">ICICI Emeralde</div>
+                  <div class="card-bank">ICICI Bank</div>
+                </div>
+              </div>
+            </td>
+            <td><span class="card-fee">₹12,000</span></td>
+            <td><span class="pill pill-cyan">Unlimited</span></td>
+            <td>4X on All Spends</td>
+            <td><span class="score score-mid">9.0</span></td>
+            <td><a href="#" class="btn-sm">View</a></td>
+          </tr>
+          <tr class="card-row">
+            <td>
+              <div class="card-name-cell">
+                <span class="card-emoji">🌟</span>
+                <div>
+                  <div class="card-name">SBI Elite</div>
+                  <div class="card-bank">State Bank of India</div>
+                </div>
+              </div>
+            </td>
+            <td><span class="card-fee">₹4,999</span></td>
+            <td><span class="pill pill-blue">6 / Year</span></td>
+            <td>5X on Dining</td>
+            <td><span class="score score-mid">8.2</span></td>
+            <td><a href="#" class="btn-sm">View</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="cards-cta">
+      <a href="#download" class="btn-primary">Get AI Card Recommendation →</a>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">How It Works</span>
+      <h2 class="section-title">Up and running<br />in 3 steps</h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-icon">📲</div>
+        <h4>Download & Sign Up</h4>
+        <p>Create your account and add your travel credit and debit cards securely in under 2 minutes.</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-icon">🤖</div>
+        <h4>AI Builds Your Profile</h4>
+        <p>Our AI analyzes your cards, travel frequency, and preferences to build a personalized airport profile.</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-icon">✈️</div>
+        <h4>Travel Smarter</h4>
+        <p>Get real-time lounge access, flight alerts, navigation, and exclusive offers every time you fly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Testimonials</span>
+      <h2 class="section-title">Loved by frequent flyers</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p>"AeroPerks AI completely changed how I travel. I never miss a lounge visit and the AI card recommendations saved me ₹40,000 in annual fees."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">RK</div>
+          <div>
+            <div class="testimonial-name">Rahul Kapoor</div>
+            <div class="testimonial-role">Business Traveler · 80+ flights/year</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card testimonial-card-featured">
+        <div class="testimonial-stars">★★★★★</div>
+        <p>"The airport navigation alone is worth it. I found the lounge, grabbed food, and made it to my gate with 20 minutes to spare — all guided by the app."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">PS</div>
+          <div>
+            <div class="testimonial-name">Priya Sharma</div>
+            <div class="testimonial-role">Frequent Flyer · HDFC Infinia holder</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p>"Finally an app that understands premium travel. The AI chatbot answered every question I had about my Amex Platinum benefits instantly."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">AM</div>
+          <div>
+            <div class="testimonial-name">Arjun Mehta</div>
+            <div class="testimonial-role">Startup Founder · Amex Platinum</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Pricing</span>
+      <h2 class="section-title">Simple, transparent pricing</h2>
+      <p class="section-sub">Start free. Upgrade when you're ready.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div class="pricing-tier">Free</div>
+        <div class="pricing-price"><span class="price-num">₹0</span><span class="price-period">/month</span></div>
+        <p class="pricing-desc">Perfect for occasional travelers exploring the app.</p>
+        <ul class="pricing-features">
+          <li><span class="check">✓</span> 3 lounge checks/month</li>
+          <li><span class="check">✓</span> Basic card comparison</li>
+          <li><span class="check">✓</span> Flight status tracking</li>
+          <li><span class="check">✓</span> Airport map access</li>
+          <li><span class="muted">✗</span> AI recommendations</li>
+          <li><span class="muted">✗</span> Unlimited AI chat</li>
+          <li><span class="muted">✗</span> Real-time alerts</li>
+        </ul>
+        <a href="#download" class="btn-outline btn-full">Get Started Free</a>
+      </div>
+      <div class="pricing-card pricing-card-featured">
+        <div class="pricing-popular">Most Popular</div>
+        <div class="pricing-tier">Pro</div>
+        <div class="pricing-price"><span class="price-num">₹299</span><span class="price-period">/month</span></div>
+        <p class="pricing-desc">For frequent travelers who want the full experience.</p>
+        <ul class="pricing-features">
+          <li><span class="check">✓</span> Unlimited lounge checks</li>
+          <li><span class="check">✓</span> Full card comparison</li>
+          <li><span class="check">✓</span> Live flight dashboard</li>
+          <li><span class="check">✓</span> Indoor airport maps</li>
+          <li><span class="check">✓</span> AI card recommendations</li>
+          <li><span class="check">✓</span> Unlimited AI chat</li>
+          <li><span class="check">✓</span> Real-time boarding alerts</li>
+        </ul>
+        <a href="#download" class="btn-primary btn-full">Start Pro Trial</a>
+      </div>
+      <div class="pricing-card">
+        <div class="pricing-tier">Business</div>
+        <div class="pricing-price"><span class="price-num">₹999</span><span class="price-period">/month</span></div>
+        <p class="pricing-desc">For corporate travel managers and teams.</p>
+        <ul class="pricing-features">
+          <li><span class="check">✓</span> Everything in Pro</li>
+          <li><span class="check">✓</span> Up to 10 team members</li>
+          <li><span class="check">✓</span> Corporate card management</li>
+          <li><span class="check">✓</span> Travel expense reports</li>
+          <li><span class="check">✓</span> Priority support</li>
+          <li><span class="check">✓</span> Custom integrations</li>
+          <li><span class="check">✓</span> Dedicated account manager</li>
+        </ul>
+        <a href="#" class="btn-outline btn-full">Contact Sales</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOWNLOAD CTA -->
+<section class="download" id="download">
+  <div class="container">
+    <div class="download-inner">
+      <div class="download-orb"></div>
+      <div class="download-content">
+        <span class="section-tag">Download Now</span>
+        <h2>Start traveling smarter<br />today — it's free</h2>
+        <p>Join 50,000+ travelers who use AeroPerks AI to unlock their airport privileges.</p>
+        <div class="download-btns">
+          <a href="#" class="store-btn">
+            <span class="store-icon">🍎</span>
+            <div><span class="store-sub">Download on the</span><span class="store-name">App Store</span></div>
+          </a>
+          <a href="#" class="store-btn">
+            <span class="store-icon">▶</span>
+            <div><span class="store-sub">Get it on</span><span class="store-name">Google Play</span></div>
+          </a>
+        </div>
+      </div>
+      <div class="download-visual">
+        <div class="phone-mockup">
+          <div class="phone-screen">
+            <div class="phone-status-bar">
+              <span>9:41</span><span>●●●</span>
+            </div>
+            <div class="phone-app-header">
+              <span class="phone-greeting">Good Morning ✈️</span>
+              <span class="phone-name">Sanjay Kumar</span>
+            </div>
+            <div class="phone-flight-strip">
+              <span class="phone-live-dot"></span>
+              <span>6E 2341 · BLR → DEL · Gate B12</span>
+              <span class="phone-status-chip">Boarding</span>
+            </div>
+            <div class="phone-cards-row">
+              <div class="phone-card" style="background:linear-gradient(135deg,rgba(34,211,238,0.15),rgba(34,211,238,0.05))">
+                <span>🛋️</span><span>3 Lounges</span>
+              </div>
+              <div class="phone-card" style="background:linear-gradient(135deg,rgba(59,130,246,0.15),rgba(59,130,246,0.05))">
+                <span>💳</span><span>2 Cards</span>
+              </div>
+            </div>
+            <div class="phone-module-grid">
+              <div class="phone-module"><span>✈️</span><span>Flights</span></div>
+              <div class="phone-module"><span>🗺️</span><span>Map</span></div>
+              <div class="phone-module"><span>🤖</span><span>AI</span></div>
+              <div class="phone-module"><span>🔔</span><span>Alerts</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo">
+          <span class="nav-logo-icon">✈</span>
+          <span class="nav-logo-text">AeroPerks <span class="accent">AI</span></span>
+        </a>
+        <p>Your intelligent airport companion. Discover lounges, compare cards, navigate airports, and travel smarter with AI.</p>
+        <div class="footer-social">
+          <a href="#" class="social-link">𝕏</a>
+          <a href="#" class="social-link">in</a>
+          <a href="#" class="social-link">f</a>
+          <a href="#" class="social-link">▶</a>
+        </div>
+      </div>
+      <div class="footer-links-group">
+        <h5>Product</h5>
+        <a href="#features">Features</a>
+        <a href="#modules">Modules</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#">Changelog</a>
+      </div>
+      <div class="footer-links-group">
+        <h5>Cards</h5>
+        <a href="#">HDFC Infinia</a>
+        <a href="#">Amex Platinum</a>
+        <a href="#">Axis Magnus</a>
+        <a href="#">Compare All</a>
+      </div>
+      <div class="footer-links-group">
+        <h5>Company</h5>
+        <a href="#">About</a>
+        <a href="#">Blog</a>
+        <a href="#">Careers</a>
+        <a href="#">Contact</a>
+      </div>
+      <div class="footer-links-group">
+        <h5>Legal</h5>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Policy</a>
+        <a href="#">Security</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 AeroPerks AI. All rights reserved.</p>
+      <p>Built for frequent travelers, business flyers & premium cardholders.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

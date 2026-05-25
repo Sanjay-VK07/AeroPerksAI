@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — AeroPerks AI</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    .auth-page { min-height: 100vh; display: flex; flex-direction: column; }
+    .auth-bg {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(34,211,238,0.07) 0%, transparent 70%);
+    }
+    .auth-grid {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-image: linear-gradient(rgba(34,211,238,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(34,211,238,0.025) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 0%, transparent 100%);
+    }
+    .auth-nav {
+      position: relative; z-index: 10;
+      padding: 20px 40px;
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      background: rgba(8,14,26,0.8); backdrop-filter: blur(20px);
+    }
+    .auth-main {
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      padding: 60px 24px; position: relative; z-index: 1;
+    }
+    .auth-card {
+      width: 100%; max-width: 440px;
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 40px;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.4);
+    }
+    .auth-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 32px; }
+    .auth-logo-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: rgba(34,211,238,0.12); border: 1px solid rgba(34,211,238,0.25);
+      display: flex; align-items: center; justify-content: center; font-size: 20px;
+    }
+    .auth-logo-text { font-size: 20px; font-weight: 800; }
+    .auth-tabs {
+      display: flex; background: var(--bg-3); border-radius: 12px;
+      padding: 4px; margin-bottom: 28px;
+    }
+    .auth-tab {
+      flex: 1; padding: 10px; border-radius: 8px; border: none;
+      background: transparent; color: var(--text-3);
+      font-size: 14px; font-weight: 600; cursor: pointer;
+      font-family: 'Inter', sans-serif; transition: all 0.2s;
+    }
+    .auth-tab.active { background: var(--cyan); color: #080e1a; }
+    .auth-title { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
+    .auth-sub { font-size: 14px; color: var(--text-2); margin-bottom: 24px; line-height: 1.6; }
+    .form-group { margin-bottom: 16px; }
+    .form-label { display: block; font-size: 13px; font-weight: 600; color: var(--text-2); margin-bottom: 8px; }
+    .form-input {
+      width: 100%; background: var(--bg-3); border: 1px solid var(--border-2);
+      border-radius: 12px; padding: 13px 16px; color: var(--text-1);
+      font-size: 15px; font-family: 'Inter', sans-serif;
+      transition: border-color 0.2s, background 0.2s; outline: none; box-sizing: border-box;
+    }
+    .form-input:focus { border-color: var(--cyan); background: rgba(34,211,238,0.04); }
+    .form-input::placeholder { color: var(--text-3); }
+    .submit-btn {
+      width: 100%; background: var(--cyan); color: #080e1a;
+      border: none; border-radius: 14px; padding: 15px;
+      font-size: 15px; font-weight: 800; cursor: pointer;
+      font-family: 'Inter', sans-serif; margin-top: 8px;
+      transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .submit-btn:hover { background: #38e8ff; transform: translateY(-1px); box-shadow: 0 8px 24px rgba(34,211,238,0.3); }
+    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+    .error-box {
+      background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3);
+      border-radius: 10px; padding: 12px 14px; margin-bottom: 16px;
+      font-size: 13px; color: #fca5a5; display: none;
+    }
+    .error-box.show { display: block; }
+    .success-box {
+      background: rgba(34,211,238,0.08); border: 1px solid rgba(34,211,238,0.25);
+      border-radius: 10px; padding: 12px 14px; margin-bottom: 16px;
+      font-size: 13px; color: var(--cyan); display: none;
+    }
+    .success-box.show { display: block; }
+    .divider { display: flex; align-items: center; gap: 12px; margin: 20px 0; }
+    .divider-line { flex: 1; height: 1px; background: var(--border); }
+    .divider-text { font-size: 12px; color: var(--text-3); }
+    .back-link { font-size: 13px; color: var(--text-3); }
+    .back-link a { color: var(--cyan); font-weight: 600; }
+    .spinner {
+      width: 18px; height: 18px; border: 2px solid rgba(8,14,26,0.3);
+      border-top-color: #080e1a; border-radius: 50%;
+      animation: spin 0.7s linear infinite; display: none;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .dashboard-preview {
+      background: var(--bg-3); border: 1px solid var(--border);
+      border-radius: 12px; padding: 16px; margin-top: 20px; display: none;
+    }
+    .dashboard-preview.show { display: block; }
+    .dash-welcome { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+    .dash-sub { font-size: 13px; color: var(--text-2); margin-bottom: 16px; }
+    .dash-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .dash-stat {
+      background: var(--bg-2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 12px; text-align: center;
+    }
+    .dash-stat-val { font-size: 18px; font-weight: 800; color: var(--cyan); }
+    .dash-stat-label { font-size: 11px; color: var(--text-3); margin-top: 2px; }
+    .dash-btn {
+      display: block; width: 100%; background: var(--cyan); color: #080e1a;
+      border: none; border-radius: 10px; padding: 12px;
+      font-size: 14px; font-weight: 700; cursor: pointer;
+      font-family: 'Inter', sans-serif; margin-top: 12px; text-align: center;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body class="auth-page">
+<div class="auth-bg"></div>
+<div class="auth-grid"></div>
+
+<nav class="auth-nav">
+  <a href="index.html" class="nav-logo">
+    <span class="nav-logo-icon">✈</span>
+    <span class="nav-logo-text">AeroPerks <span class="accent">AI</span></span>
+  </a>
+  <a href="index.html" class="btn-ghost">← Back to Home</a>
+</nav>
+
+<main class="auth-main">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <div class="auth-logo-icon">✈️</div>
+      <span class="auth-logo-text">AeroPerks <span class="accent">AI</span></span>
+    </div>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tabLogin" onclick="switchTab('login')">Sign In</button>
+      <button class="auth-tab" id="tabSignup" onclick="switchTab('signup')">Create Account</button>
+    </div>
+
+    <div id="errorBox" class="error-box"></div>
+    <div id="successBox" class="success-box"></div>
+
+    <!-- LOGIN FORM -->
+    <div id="loginForm">
+      <h2 class="auth-title">Welcome back 👋</h2>
+      <p class="auth-sub">Sign in to access your airport benefits dashboard.</p>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input class="form-input" type="email" id="loginEmail" placeholder="you@example.com" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input class="form-input" type="password" id="loginPassword" placeholder="••••••••" />
+      </div>
+      <button class="submit-btn" id="loginBtn" onclick="handleLogin()">
+        <span id="loginBtnText">Sign In ✈️</span>
+        <div class="spinner" id="loginSpinner"></div>
+      </button>
+    </div>
+
+    <!-- SIGNUP FORM -->
+    <div id="signupForm" style="display:none">
+      <h2 class="auth-title">Join AeroPerks AI ✈️</h2>
+      <p class="auth-sub">Create your account and start traveling smarter today.</p>
+      <div class="form-group">
+        <label class="form-label">Full Name</label>
+        <input class="form-input" type="text" id="signupName" placeholder="Sanjay Kumar" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input class="form-input" type="email" id="signupEmail" placeholder="you@example.com" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input class="form-input" type="password" id="signupPassword" placeholder="Min. 6 characters" />
+      </div>
+      <button class="submit-btn" id="signupBtn" onclick="handleSignup()">
+        <span id="signupBtnText">Create Account →</span>
+        <div class="spinner" id="signupSpinner"></div>
+      </button>
+    </div>
+
+    <!-- DASHBOARD PREVIEW (shown after login) -->
+    <div class="dashboard-preview" id="dashboardPreview">
+      <div class="dash-welcome" id="dashWelcome">Welcome back!</div>
+      <div class="dash-sub">Your airport benefits are ready.</div>
+      <div class="dash-stats">
+        <div class="dash-stat"><div class="dash-stat-val">3</div><div class="dash-stat-label">Lounge Visits</div></div>
+        <div class="dash-stat"><div class="dash-stat-val">2</div><div class="dash-stat-label">Active Cards</div></div>
+        <div class="dash-stat"><div class="dash-stat-val">5</div><div class="dash-stat-label">New Offers</div></div>
+        <div class="dash-stat"><div class="dash-stat-val">12,450</div><div class="dash-stat-label">Points</div></div>
+      </div>
+      <button class="dash-btn" onclick="handleLogout()">🚪 Sign Out</button>
+    </div>
+
+    <div class="divider"><div class="divider-line"></div><span class="divider-text">or</span><div class="divider-line"></div></div>
+    <p class="back-link" style="text-align:center">
+      Download the mobile app: <a href="#">App Store</a> · <a href="#">Google Play</a>
+    </p>
+  </div>
+</main>
+
+<script src="auth.js"></script>
+</body>
+</html>
